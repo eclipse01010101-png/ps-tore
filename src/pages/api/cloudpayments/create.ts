@@ -1,0 +1,2 @@
+import type {NextApiRequest,NextApiResponse} from 'next'
+export default function handler(req:NextApiRequest,res:NextApiResponse){ if(req.method!=='POST') return res.status(405).end(); const {customer,items}=req.body; const amount = items.reduce((s:any,i:any)=>s+i.price*i.qty,0); const publicId = process.env.CLOUDPAYMENTS_PUBLIC_ID||''; const widget = { publicId, description:`PS.Store заказ ${customer.name}`, amount, currency:'KZT', accountId: customer.email, invoiceId:'INV-'+Date.now(), email: customer.email, data:{customer,items} }; return res.json(widget) }

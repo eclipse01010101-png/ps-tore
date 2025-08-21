@@ -1,0 +1,1 @@
+import Link from 'next/link'; export default function Success(){ return (<div className="min-h-screen grid place-items-center"><div className="text-center"><h1 className="text-2xl font-semibold">Спасибо! Заказ оплачен.</h1><Link href='/' className='mt-4 inline-block px-4 py-2 bg-slate-900 text-white rounded'>В магазин</Link></div></div>) }

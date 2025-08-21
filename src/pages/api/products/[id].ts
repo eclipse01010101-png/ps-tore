@@ -1,0 +1,2 @@
+import type { NextApiRequest, NextApiResponse } from 'next'; import { prisma } from '@/lib/db'
+export default async function handler(req:NextApiRequest,res:NextApiResponse){ const id=String(req.query.id); if(req.method==='GET'){ const item=await prisma.product.findUnique({where:{id}}); return res.json(item) } if(req.method==='PUT'){ const data=req.body; const item=await prisma.product.update({where:{id},data}); return res.json(item) } if(req.method==='DELETE'){ await prisma.product.delete({where:{id}}); return res.status(204).end() } return res.status(405).end() }

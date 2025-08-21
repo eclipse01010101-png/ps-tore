@@ -1,0 +1,2 @@
+import type { NextApiRequest, NextApiResponse } from 'next'; import { prisma } from '@/lib/db'
+export default async function handler(req:NextApiRequest,res:NextApiResponse){ if(req.method==='GET'){ const items=await prisma.product.findMany({orderBy:{createdAt:'desc'}}); return res.json(items) } if(req.method==='POST'){ const data=req.body; const item = await prisma.product.create({data}); return res.status(201).json(item) } return res.status(405).end() }

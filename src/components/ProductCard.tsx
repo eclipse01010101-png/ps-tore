@@ -1,0 +1,2 @@
+import Link from 'next/link'
+export default function ProductCard({p}:{p:any}){ return (<div className="bg-white rounded-2xl border p-3"><div className="h-36 bg-slate-100 mb-2" style={{backgroundImage:`url(${p.image})`,backgroundSize:'cover'}}></div><div className="font-medium">{p.title}</div><div className="text-slate-600">{p.price} ₸</div><div className="mt-2 flex gap-2"><Link href={'/product/'+p.id} className="px-3 py-1 border rounded">Подробнее</Link></div></div>) }

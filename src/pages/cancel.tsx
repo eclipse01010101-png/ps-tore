@@ -1,0 +1,1 @@
+import Link from 'next/link'; export default function Cancel(){ return (<div className="min-h-screen grid place-items-center"><div className="text-center"><h1 className="text-2xl font-semibold">Оплата отменена</h1><Link href='/checkout' className='mt-4 inline-block px-4 py-2 bg-slate-900 text-white rounded'>Вернуться</Link></div></div>) }
